@@ -2,6 +2,10 @@
 
 FORGE is a Windows desktop workspace for reviewing changes from coding agents. Run a task in an isolated Git worktree, inspect proposed edits, and attach check results to the revision you approve.
 
+**Try the verified walkthrough:** a scripted agent proposes a write in a disposable worktree. The reviewer approves it, inspects the resulting diff, runs a real check tied to that revision, and merges the approved change locally. No model calls are needed for this example.
+
+[Build and run the walkthrough](#run-a-local-mission-on-windows) · [See the verification record](#verification) · [Read the security boundaries](docs/SECURITY.md)
+
 ![FORGE native desktop app showing a successful required check and its acceptance criterion on a scripted mission](docs/media/verification.png)
 
 ## What it does
