@@ -2,7 +2,7 @@
 
 You are taking over a half-built, real, working project. Read this file first, then `docs/ORIGINAL_PROMPT.md` (the user's full
 master directive, verbatim, ~40 KB) and `docs/ARCHITECTURE.md`, `docs/SECURITY.md`, `docs/DECISIONS.md`.
-Work in `C:\Users\raynh\forge` on Windows 11 (Git Bash and PowerShell both available; Tauri WebView2 app).
+Work in `%USERPROFILE%\forge` on Windows 11 (Git Bash and PowerShell both available; Tauri WebView2 app).
 
 ## 1. The ultimate goal (the user's original prompt, condensed)
 
@@ -38,7 +38,7 @@ as founding CTO, architect, security engineer and lead developer and to **build 
 
 ## 2. What exists (state at hand-off)
 
-Repo: `C:\Users\raynh\forge` (npm workspaces: `apps/desktop`, `packages/engine`). ~15 commits on `main`.
+Repo: `%USERPROFILE%\forge` (npm workspaces: `apps/desktop`, `packages/engine`). ~15 commits on `main`.
 
 ```
 apps/desktop/               React + Vite + Tailwind UI (src/), Tauri app (src-tauri/)
@@ -102,7 +102,7 @@ npm run package                               # installer (stages engine bundle 
 Run the real app with remote debugging so the E2E scripts can drive the real WebView2 window:
 
 ```bash
-FORGE_HOME="C:\\Users\\raynh\\forge\\.forge-tmp\\home" FORGE_ALLOW_FAKE_PROVIDER=1 \
+FORGE_HOME="$(pwd -W)/.forge-tmp/home" FORGE_ALLOW_FAKE_PROVIDER=1 \
 WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS="--remote-debugging-port=9222" npm run tauri -w forge-desktop -- dev
 node tools/e2e/mission-flow.mjs  .forge-tmp/shots     # also: knowledge-flow.mjs, harness-flow.mjs, smoke.mjs
 ```
@@ -135,7 +135,7 @@ Local-model live tests (free; Ollama must be running with the tag `forge-qwen3.5
 
 Status: implemented in `packages/engine/src/adapters/codex.ts` + `codexRpc.ts`, Rust plumbing done, reviewed (review 5). Deviations from the design below: because `config/read` inside a git worktree omits repo-defined MCP servers that `thread/start` still starts, the adapter **refuses to run** when the worktree has project Codex config; it also refuses when the Codex home has exec allow-rules (they bypass approvals), requires a ChatGPT login via `account/read`, and passes `-c notify=[] -c web_search="disabled"`. Reviews use `codex exec -m gpt-6.1-sol -c model_reasoning_effort=high` (the user asked for Sol instead of Astra); use the local qwen3.5:9b model for small mechanical tasks to save limits.
 
-Codex CLI 0.163.0 is installed as `C:\Users\raynh\AppData\Local\Programs\OpenAI\Codex\bin\codex.exe` (a real exe, so it can be spawned
+Codex CLI 0.163.0 is installed as `%LOCALAPPDATA%\Programs\OpenAI\Codex\bin\codex.exe` (a real exe, so it can be spawned
 without a shell; npm `.cmd` shims cannot be spawned directly by modern Node). Auth is the user's existing ChatGPT login in `~/.codex`; FORGE
 must never read/copy tokens. Strip `OPENAI_API_KEY`/`CODEX_API_KEY`/`OPENAI_BASE_URL` from the child env so a mission cannot silently bill an API.
 Regenerate the protocol schema if needed: `codex app-server generate-json-schema --out research/schema-codex`.
