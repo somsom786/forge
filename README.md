@@ -1,12 +1,50 @@
 # FORGE
 
-FORGE is a Windows desktop workspace for reviewing changes from coding agents. Run a task in an isolated Git worktree, inspect proposed edits, and attach check results to the revision you approve.
-
-**Try the verified walkthrough:** a scripted agent proposes a write in a disposable worktree. The reviewer approves it, inspects the resulting diff, runs a real check tied to that revision, and merges the approved change locally. No model calls are needed for this example.
+Review a coding agent’s changes before they reach your main checkout. FORGE gives each task a separate Git working copy, shows what the agent wants to do, and records the checks for the exact version you approve.
 
 [Build and run the walkthrough](#run-a-local-mission-on-windows) · [See the verification record](#verification) · [Read the security boundaries](docs/SECURITY.md)
 
 ![FORGE native desktop app showing a successful required check and its acceptance criterion on a scripted mission](docs/media/verification.png)
+
+## Run a local mission on Windows
+
+**Before you start:** Install Git, Node.js 22.12 or later on a supported release, Microsoft Edge WebView2, and the Rust MSVC toolchain with Visual Studio C++ Build Tools and a Windows SDK. The demo builds from source; it does not require an AI account or an API key.
+
+```powershell
+git clone https://github.com/somsom786/forge.git
+cd forge
+npm ci
+npm run build:engine
+npm run tauri -w forge-desktop -- build --debug --no-bundle
+.\apps\desktop\src-tauri\target\debug\forge-desktop.exe
+```
+
+The **FORGE** desktop window should open. Use a throwaway Git project with at least one commit. If you don’t have one, run the commands below in another PowerShell window.
+
+<details>
+<summary>Create a throwaway Git project</summary>
+
+```powershell
+$demo = Join-Path $env:TEMP ('forge-demo-' + [guid]::NewGuid().ToString('N'))
+git init -b main $demo
+Set-Content -LiteralPath (Join-Path $demo 'README.md') -Value '# Demo'
+git -C $demo add README.md
+git -C $demo -c user.name='FORGE demo' -c user.email='demo@example.invalid' commit -m 'Initial demo commit'
+Write-Output $demo
+```
+
+The last line prints the folder to choose in **Projects**. These commands do not change your Git identity.
+
+</details>
+
+1. In **Projects**, add the throwaway repository. In **Missions**, make a task to add a short note and choose **Scripted test agent**.
+2. Approve the proposed write and open **Changes**. You should see a new `FORGE_TEST.md` in the task’s working copy.
+3. Review the change and merge it into the throwaway checkout. The note should now be there. The [recorded verification](#verification) also checked that the file existed before merge. See the [walkthrough test source](tools/e2e/mission-flow.mjs) for the exact check.
+
+**Limit:** Separate Git working copies keep changes apart; they do not sandbox shell commands. Approved commands run with your permissions. This is a local Windows demo, not a production or live-provider test.
+
+<details>
+<summary>Features and architecture</summary>
 
 ## What it does
 
@@ -28,18 +66,7 @@ flowchart LR
   Engine <--> Provider["Agent adapter"]
 ```
 
-## Run a local mission on Windows
-
-Install Node.js 22 or later, Git, WebView2, the Rust MSVC toolchain, the Visual Studio C++ build tools and the Windows SDK. Run these commands from the repository root.
-
-```powershell
-npm ci
-npm run build:engine
-npm run tauri -w forge-desktop -- build --debug --no-bundle
-.\apps\desktop\src-tauri\target\debug\forge-desktop.exe
-```
-
-In **Projects**, add a disposable Git repository with an initial commit. In **Missions**, create a task to add a short note and select **Scripted test agent**. Approve the write, inspect the diff in **Changes**, then review and merge. The debug app's scripted provider creates real files in the worktree and makes no model calls.
+</details>
 
 ## Verification
 
