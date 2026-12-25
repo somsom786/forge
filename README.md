@@ -98,3 +98,12 @@ The native workflow used a disposable Git repository and the scripted provider. 
 FORGE is an experimental single-user desktop app. An approved shell command runs with the user's privileges. Worktrees isolate Git changes, and shell approval still requires human review. Live providers have separate requirements and were outside this run. Installer packaging and macOS/Linux runtime behavior were outside this verification.
 
 See [architecture](docs/ARCHITECTURE.md), [security boundaries](docs/SECURITY.md) and the [roadmap](docs/ROADMAP.md). The repository currently has no top-level license file.
+
+
+---
+
+## Role, Contribution & Practical Applications
+
+- **Project type:** Independent desktop developer-tooling prototype — not a paid client engagement or OS-level shell sandbox.
+- **Role & contribution:** Rayn Hasan owned product scope, approval workflow design, safety boundary documentation, review criteria, and verification notes. Code implementation used modern AI-assisted coding workflows.
+- **Practical applications:** Demonstrates Git worktree internals, acceptance-criteria-driven QA, and human-in-the-loop review gates relevant to developer-tooling, QA automation, and safe AI-workflow engineering.
